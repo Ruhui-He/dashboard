@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无锡市B端策略数据看板 · WK51（2026.12.13–12.19）</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#EDF1F7;color:#1F2937;font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Segoe UI",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{max-width:1380px;margin:0 auto;padding:20px 22px 46px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:#6B7280}
+h2,h3,h4{margin:0}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 30px;border-radius:18px;color:#fff;background:linear-gradient(115deg,#152847 0%,#1F3864 46%,#2F5597 100%);box-shadow:0 12px 30px rgba(31,56,100,.22)}
+.hero::after{content:"";position:absolute;right:-70px;top:-130px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(197,150,58,.30) 0%,rgba(197,150,58,0) 70%);pointer-events:none}
+.eyebrow{font-size:12px;letter-spacing:2.5px;color:#A9C0E8;font-weight:600}
+.hero h1{margin:5px 0 6px;font-size:30px;line-height:1.2;letter-spacing:1px;font-weight:800}
+.hero-sub{font-size:12.5px;color:#C9D8F0;max-width:780px}
+.hero-right{text-align:right;position:relative;z-index:1;flex-shrink:0}
+.hero-right .pills{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.pill{display:inline-block;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.3px}
+.pill-gold{background:#C5963A;color:#fff}
+.pill-ghost{border:1px solid rgba(255,255,255,.42);color:#E4ECFA}
+.hero-note{margin-top:8px;font-size:11.5px;color:#A9C0E8}
+
+/* ---------- KPI ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.kpi{position:relative;background:#fff;border:1px solid #DCE3EE;border-radius:14px;padding:12px 15px 10px 18px;box-shadow:0 2px 8px rgba(31,56,100,.05);overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ac,#2F5597)}
+.k-label{font-size:12px;color:#6B7280;font-weight:600}
+.k-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:2px}
+.k-val{font-size:27px;font-weight:800;color:#1F3864;line-height:1.2;letter-spacing:-.4px;white-space:nowrap}
+.k-val small{font-size:13px;font-weight:700;color:#6B7280;margin-left:2px;letter-spacing:0}
+.spark{flex-shrink:0;margin-bottom:5px}
+.k-foot{font-size:11.5px;color:#6B7280;margin-top:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.badge{display:inline-block;padding:0 6px;border-radius:5px;font-size:11.5px;font-weight:800;line-height:18px;white-space:nowrap}
+.b-good{background:#E6F0E4;color:#2E7D32}
+.b-bad{background:#FBE7E3;color:#C0392B}
+.b-neu{background:#ECEEF3;color:#4B5563}
+.kpi-prog{height:6px;border-radius:999px;background:#E8EDF5;margin-top:8px;overflow:hidden}
+.kpi-prog i{display:block;height:100%;background:#2E7D32;border-radius:999px}
+
+/* ---------- RIBBON ---------- */
+.ribbon{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:11px 16px;background:#FCF6E6;border:1px solid #EBD9AC;border-left:5px solid #C5963A;border-radius:10px;font-size:13px;color:#4A3A12}
+.ribbon b{color:#8A5A00}
+.ribbon .tag{font-weight:800;color:#fff;background:#C5963A;border-radius:5px;padding:1px 8px;font-size:12px;white-space:nowrap;margin-top:1px}
+
+/* ---------- BLOCK ---------- */
+.block{margin-top:26px}
+.block-head{display:flex;align-items:center;gap:12px;margin:0 4px 10px}
+.bh-num{flex-shrink:0;width:38px;height:38px;border-radius:11px;background:#1F3864;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.block-head h2{margin:0;font-size:19.5px;color:#1F3864;font-weight:800;line-height:1.3}
+.block-head p{margin:1px 0 0;font-size:12.5px;color:#6B7280}
+.panel{background:#fff;border:1px solid #DCE3EE;border-radius:16px;padding:16px 18px;box-shadow:0 2px 8px rgba(31,56,100,.05)}
+.pn-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;font-weight:800;color:#1F3864;margin-bottom:10px}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:700;background:#EEF3FA;color:#2F5597;vertical-align:middle}
+.tag-red{background:#FBE7E3;color:#C0392B}
+.tag-warn{background:#FCF2D9;color:#9C6500}
+.g-2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;align-items:stretch}
+.g-2b{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}
+.mt12{margin-top:12px}
+
+/* ---------- PIE + LEGEND ---------- */
+.pie-wrap{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:center}
+.pie-box{position:relative;width:300px;height:300px}
+.pie-box svg{display:block;width:300px;height:300px}
+.pie-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;line-height:1.25}
+.pc-lab{font-size:11px;color:#6B7280;font-weight:700}
+.pc-val{font-size:27px;font-weight:800;color:#1F3864;letter-spacing:-.5px}
+.pc-sub{font-size:11px;color:#4B5563;font-weight:700;margin-top:1px;white-space:nowrap}
+.plist{display:flex;flex-direction:column;gap:2px}
+.pl{display:grid;grid-template-columns:12px 68px 1fr auto;gap:9px;align-items:center;padding:6px 9px;border-radius:8px}
+.pl:nth-child(odd){background:#F7F9FC}
+.pl>i{width:12px;height:12px;border-radius:3px;display:block}
+.pp{font-size:17px;font-weight:800;color:var(--c);letter-spacing:-.3px;white-space:nowrap}
+.pn{font-size:13px;font-weight:800;color:#1F2937;line-height:1.3;min-width:0}
+.pn em{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;background:var(--c);padding:0 5px;border-radius:4px;margin-left:4px;vertical-align:1px;letter-spacing:0}
+.pn small{display:block;font-size:11px;color:#6B7280;font-weight:600}
+.pa{font-size:15px;font-weight:800;color:#1F3864;white-space:nowrap;text-align:right}
+.pa small{font-size:11px;color:#6B7280;font-weight:600;margin-left:1px}
+.pl-rest{--c:#8A94A6;margin-top:4px;border-top:1px dashed #D9E0EB;border-radius:0 0 8px 8px}
+.pl-rest .pn{color:#4B5563;font-weight:700}
+.pl-rest .pa{color:#4B5563}
+.foot-note{font-size:11.5px;color:#6B7280;margin-top:9px;line-height:1.55}
+.foot-note b{color:#374151}
+
+/* ---------- OUT PANEL ---------- */
+.out-hero{font-size:28px;font-weight:800;color:#C0392B;line-height:1.15}
+.out-hero small{display:block;font-size:11.5px;color:#6B7280;font-weight:600;margin-top:3px;line-height:1.5}
+.ob-row{display:grid;grid-template-columns:158px 1fr auto;gap:8px;align-items:center;font-size:12px;margin-top:7px}
+.ob-row b{font-size:12px;color:#1F2937}
+.ob-row b.num{white-space:nowrap}
+.ob-track{height:10px;border-radius:6px;background:#F0F3F8;overflow:hidden}
+.ob-track i{display:block;height:100%;border-radius:6px;background:#C0392B}
+.mini-list{margin:10px 0 0;padding:0;list-style:none;font-size:12px;color:#374151;display:grid;gap:4px}
+.mini-list b{color:#1F2937}
+
+/* ---------- CALLOUT ---------- */
+.callout{display:flex;gap:10px;margin-top:12px;padding:12px 16px;border-radius:12px;background:#FBE7E3;border:1px solid #F2C7BF;border-left:5px solid #C0392B;font-size:12.5px;color:#5A1F14;line-height:1.62}
+.callout b{color:#8E2417}
+.callout .ct{font-weight:800;white-space:nowrap;color:#C0392B}
+
+/* ---------- TABLE ---------- */
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl th{text-align:left;background:#EEF3FA;color:#1F3864;font-weight:800;padding:7px 9px;border-bottom:2px solid #C9D6EA;white-space:nowrap}
+.tbl td{padding:7px 9px;border-bottom:1px solid #E8EDF5;vertical-align:top;line-height:1.5}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tbody tr:nth-child(even) td{background:#FAFBFE}
+.tbl .nm{font-weight:700;color:#1F2937}
+.tbl .sub{display:block;font-size:11px;color:#6B7280;font-weight:500}
+.tbl td.rw{font-weight:800;color:#1F3864}
+.tbl td.rw .sub{font-weight:600}
+.tbl td.dt{white-space:nowrap}
+.st{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;line-height:17px}
+.st-on{background:#E6F0E4;color:#2E7D32}
+.st-pause{background:#FCF2D9;color:#9C6500}
+.st-end{background:#ECECEC;color:#6B7280}
+.st-soon{background:#DDE8FA;color:#2F5597}
+.st-warn{background:#FBE7E3;color:#C0392B}
+
+/* ---------- CHART ---------- */
+.chart{display:flex;align-items:flex-end;gap:8px;height:152px;padding:6px 2px 0;border-bottom:1px solid #D3DAE6}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.col .v{font-size:10.5px;font-weight:800;color:#1F2937;margin-bottom:3px;white-space:nowrap;letter-spacing:-.2px}
+.col .bar{display:block;width:100%;max-width:46px;border-radius:5px 5px 0 0;background:var(--c,#2F5597)}
+.col.peak .bar{background:#C0392B}
+.col.peak .v{color:#C0392B}
+.xlab{display:flex;gap:8px;margin-top:4px}
+.xlab span{flex:1;text-align:center;font-size:10.5px;color:#6B7280}
+
+/* ---------- 量价底座（发单量 × 成交率） ---------- */
+.supply{margin-bottom:14px}
+.sup-wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:center}
+.sup-chart{min-width:0}
+.sup-lgd{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:#6B7280;font-weight:600;margin:0 0 2px 4px}
+.sup-lgd span{display:inline-flex;align-items:center;gap:6px}
+.sup-lgd i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.sup-lgd i.ln{width:18px;height:0;border-top:3px solid #C5963A;border-radius:2px;background:none}
+.sup-chart svg{display:block;width:100%;height:auto}
+.sup-side{min-width:0}
+.sup-stats{display:grid;gap:8px}
+.sup-stats .chip{background:#F8FAFD;box-shadow:none;padding:8px 12px}
+.c-3w{font-size:11px;color:#6B7280;margin-top:1px;line-height:1.45}
+.sup-ins{margin-top:9px}
+
+/* ---------- CHIPS ---------- */
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chips-6{grid-template-columns:repeat(6,1fr)}
+.chip{background:#fff;border:1px solid #DCE3EE;border-radius:12px;padding:9px 12px;box-shadow:0 2px 6px rgba(31,56,100,.04)}
+.c-l{font-size:11.5px;color:#6B7280;font-weight:600}
+.c-v{font-size:19px;font-weight:800;color:#1F3864;line-height:1.3;white-space:nowrap}
+.c-v small{font-size:11px;color:#6B7280;font-weight:600;margin-left:2px}
+.chip .badge{margin-left:3px;vertical-align:2px}
+
+/* ---------- FUNNEL ---------- */
+.funnel{display:grid;gap:9px;padding:4px 0 2px}
+.f-row{display:grid;grid-template-columns:86px 1fr 128px;gap:8px;align-items:center}
+.f-lab{font-size:12px;color:#4B5563;font-weight:700;white-space:nowrap}
+.f-track{height:24px;background:#F0F3F8;border-radius:6px;overflow:hidden}
+.f-bar{height:100%;border-radius:6px}
+.f-val{font-size:11.5px;color:#6B7280;white-space:nowrap;text-align:right}
+.f-val b{font-size:15px;color:#1F2937;margin-right:3px}
+
+/* ---------- ITEM（补贴项 → 进行中活动） ---------- */
+.item{background:#fff;border:1px solid #DCE3EE;border-left:6px solid var(--c);border-radius:14px;box-shadow:0 2px 8px rgba(31,56,100,.05);margin-top:14px;overflow:hidden}
+.item-head{display:flex;align-items:center;gap:16px;padding:13px 18px 12px;border-bottom:1px solid #E8EDF5;background:linear-gradient(90deg,#F7F9FD 0%,#FFFFFF 65%)}
+.ih-pct{flex-shrink:0;min-width:108px;text-align:center;line-height:1.05}
+.ih-pct b{display:block;font-size:31px;font-weight:800;color:var(--c);letter-spacing:-.5px;white-space:nowrap}
+.ih-pct b small{font-size:15px;font-weight:800}
+.ih-pct span{display:block;font-size:11px;color:#6B7280;font-weight:700;margin-top:3px}
+.ih-mid{flex:1;min-width:0}
+.ih-name{font-size:17px;font-weight:800;color:#1F2937;line-height:1.3}
+.ih-name .code{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--c);padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:2px;letter-spacing:.3px}
+.ih-sub{font-size:12px;color:#6B7280;margin-top:2px}
+.ih-right{flex-shrink:0;text-align:right;white-space:nowrap}
+.ih-amt{font-size:23px;font-weight:800;color:#1F3864;line-height:1.15;letter-spacing:-.3px}
+.ih-amt small{font-size:12px;color:#6B7280;font-weight:700;margin-left:2px}
+.ih-sub2{font-size:11.5px;color:#6B7280;margin-top:3px}
+.ih-sub2 .badge{margin-left:4px}
+.item-body{padding:12px 18px 14px}
+.memo{border-radius:10px;background:#F4F7FB;border:1px dashed #C6D3E8;color:#374151;font-size:12.5px;padding:10px 12px;line-height:1.6}
+.memo b{color:#1F3864}
+.outer-box{margin-top:12px;border:1px dashed #E3B0A6;border-radius:12px;background:#FFF9F7;padding:11px 13px 12px}
+.ob-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.ob-title{font-size:13.5px;font-weight:800;color:#8E2417}
+.ob-title .pct{font-size:18px;font-weight:800;color:#C0392B;margin-right:3px}
+.ob-head .tag{background:#FBE7E3;color:#C0392B}
+.sub-h{font-size:13px;font-weight:800;color:#1F3864;margin:14px 0 7px;padding-top:12px;border-top:1px dashed #D9E0EB;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sub-h small{font-size:11.5px;color:#6B7280;font-weight:600}
+.scenario{margin-top:10px;border-radius:10px;background:#FBE7E3;border:1px dashed #E8B4AA;color:#5A1F14;font-size:12.5px;padding:9px 12px;line-height:1.6}
+.scenario b{color:#8E2417}
+.pn-sub{font-size:12.5px;font-weight:800;color:#1F3864;margin:12px 0 6px;padding-top:10px;border-top:1px dashed #D9E0EB}
+.splitbar{display:flex;height:24px;border-radius:7px;overflow:hidden;font-size:11px;font-weight:800;color:#fff}
+.splitbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+
+/* ---------- 现状总结（一段话） ---------- */
+.brief{margin-top:14px;background:linear-gradient(135deg,#FFFFFF 0%,#F3F7FC 100%);border:1px solid #DCE3EE;border-left:6px solid #1F3864;border-radius:14px;box-shadow:0 2px 8px rgba(31,56,100,.05);padding:15px 20px 16px}
+.brief-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.brief-title{font-size:14.5px;font-weight:800;color:#1F3864;letter-spacing:.3px}
+.brief-title::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#C5963A;margin-right:7px;vertical-align:1px}
+.brief-tag{font-size:11px;font-weight:700;color:#8A6A1F;background:#F6EEDC;border-radius:999px;padding:2px 10px}
+.brief p{margin:0;font-size:14px;line-height:1.95;color:#2B3445;text-align:justify}
+.brief p b{color:#1F3864;font-weight:800}
+.brief p b.neg{color:#C0392B}
+
+/* ---------- FOOTER ---------- */
+.foot{margin-top:26px;background:#1F3864;color:#D6E0F2;border-radius:16px;padding:20px 24px 14px}
+.foot h3{margin:0 0 12px;font-size:15px;color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.1fr .95fr 1.25fr 1fr;gap:20px}
+.foot h4{margin:0 0 6px;font-size:12px;color:#C5963A;letter-spacing:1px;font-weight:800}
+.foot ul{margin:0;padding-left:16px;font-size:11.5px;line-height:1.65}
+.foot li{margin-bottom:3px}
+.foot-bot{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-size:11px;color:#9FB4D8;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ---------- PRINT ---------- */
+.print-btn{position:fixed;right:22px;bottom:22px;z-index:9;border:none;border-radius:999px;padding:10px 18px;background:#1F3864;color:#fff;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(31,56,100,.3);font-family:inherit}
+.print-btn:hover{background:#2F5597}
+@media print{
+  body{background:#fff}
+  .page{max-width:none;padding:0}
+  .print-btn{display:none}
+  .panel,.kpi,.chip,.callout,.ribbon,.scenario,.item,.brief{break-inside:auto}
+  .brief-head{break-after:avoid}
+  .item-head,.pn-head,.block-head{break-after:avoid}
+  tr{break-inside:avoid}
+  .hero{box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (max-width:1180px){
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .chips-6{grid-template-columns:repeat(3,1fr)}
+  .pie-wrap{grid-template-columns:1fr}
+  .pie-box{margin:0 auto}
+  .plist{width:100%}
+}
+@media (max-width:900px){
+  .hero{flex-direction:column;align-items:flex-start}
+  .hero-right{text-align:left}
+  .hero-right .pills{justify-content:flex-start}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .g-2,.g-2b{grid-template-columns:1fr}
+  .chips,.chips-6{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr}
+  .pie-wrap{grid-template-columns:1fr}
+  .pie-box{margin:0 auto}
+  .item-head{flex-wrap:wrap}
+  .ih-right{text-align:left}
+  .pl{grid-template-columns:12px 62px 1fr auto}
+  .sup-wrap{grid-template-columns:1fr}
+}
+
+/* ---------- 访问门禁 ---------- */
+#pw-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0D1B3E 0%,#1F3864 55%,#2F5597 100%);}
+#pw-overlay.hidden{display:none}
+#pw-box{background:#fff;border-radius:16px;padding:38px 34px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);max-width:380px;width:90%}
+#pw-box h2{color:#1F3864;font-size:20px;margin-bottom:8px}
+#pw-box p{color:#6B7280;font-size:13px;margin-bottom:22px}
+#username-input,#pw-input{width:100%;padding:12px 16px;border:2px solid #DCE3EE;border-radius:8px;font-size:15px;text-align:center;outline:none;transition:.3s;box-sizing:border-box;margin-bottom:12px;font-family:inherit}
+#username-input:focus,#pw-input:focus{border-color:#C5963A}
+#pw-input.error{border-color:#B06B5C}
+#pw-btn{width:100%;padding:12px;margin-top:6px;border:none;border-radius:8px;background:#C5963A;color:#fff;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+#pw-btn:hover{background:#A87E2B}
+#pw-err{color:#B06B5C;font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div id="pw-overlay">
+  <div id="pw-box">
+    <h2>无锡市B端策略数据看板</h2>
+    <p>WK51 ｜ 请输入账号和密码</p>
+    <input type="text" id="username-input" placeholder="请输入用户名" autofocus>
+    <input type="password" id="pw-input" placeholder="请输入密码">
+    <button id="pw-btn" onclick="pwCheck()">登录</button>
+    <div id="pw-err"></div>
+  </div>
+</div>
+
+<main class="page">
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">喜行约车 · 无锡市 · B 端策略运营 · 周度汇报看板</div>
+      <h1>无锡市 B 端策略数据看板</h1>
+      <div class="hero-sub">WK51 ｜ 订单窗口 2026.12.13–12.19 ｜ 成本窗口 2026.12.12–12.18 ｜ 周表主口径（成本块 = 周合计）｜ 数据源：城市运营周报 / 运力周报 / 渠道周报（12-19 期）</div>
+    </div>
+    <div class="hero-right">
+      <div class="pills">
+        <span class="pill pill-gold">周表主口径</span>
+        <span class="pill pill-ghost">纠偏：每日冲单 → 高德共补 O12</span>
+      </div>
+      <div class="hero-note">金额单位：元 ｜ 环比 = WK51 vs WK50 ｜ 活动状态截至 12-21 ｜ 编制 2026-12-21</div>
+    </div>
+  </header>
+
+  <!-- ============ KPI STRIP ============ -->
+  <section class="kpis">
+    <div class="kpi" style="--ac:#2F5597">
+      <div class="k-label">日均完单量（单）</div>
+      <div class="k-row">
+        <div class="k-val num">6,322.29</div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,20.0 36,14.2 70,2.0" fill="none" stroke="#2F5597" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="2.0" r="2.6" fill="#2F5597"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-good">+21.1%</span>周合计 44,256 · 达 12 月目标 97.1%</div>
+    </div>
+    <div class="kpi" style="--ac:#2F5597">
+      <div class="k-label">周行程费（元）</div>
+      <div class="k-row">
+        <div class="k-val num">795,464.42</div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,20.0 36,16.2 70,2.0" fill="none" stroke="#2F5597" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="2.0" r="2.6" fill="#2F5597"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-good">+27.3%</span>日均 113,637.77 · 客单价 18.61（+1.20）</div>
+    </div>
+    <div class="kpi" style="--ac:#C0392B">
+      <div class="k-label">总成本（元）</div>
+      <div class="k-row">
+        <div class="k-val num">134,088.73</div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,20.0 36,12.3 70,2.0" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="2.0" r="2.6" fill="#C0392B"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-bad">+20.0%</span>+22,347.05 · 成本增速 20.0% &lt; 行程费 27.3%</div>
+    </div>
+    <div class="kpi" style="--ac:#2E7D32">
+      <div class="k-label">补贴率（总成本 ÷ 周行程费）</div>
+      <div class="k-row">
+        <div class="k-val num">16.86<small>%</small></div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,20.0 36,2.0 70,14.5" fill="none" stroke="#2E7D32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="14.5" r="2.6" fill="#2E7D32"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-good">−1.03pp</span>WK50 17.88% → WK51 16.86%</div>
+    </div>
+    <div class="kpi" style="--ac:#C0392B">
+      <div class="k-label">周收益（元）</div>
+      <div class="k-row">
+        <div class="k-val num">−31,907.44</div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,2.0 36,12.8 70,20.0" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="20.0" r="2.6" fill="#C0392B"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-bad">−12,431.03</span>三周 −750.84 → −19,476.40 → −31,907.44 · 线上毛利率 −0.13% → −3.12% → −4.01%</div>
+    </div>
+    <div class="kpi" style="--ac:#C0392B">
+      <div class="k-label">单均毛利（元 · 表内口径）</div>
+      <div class="k-row">
+        <div class="k-val num">−0.7395</div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,2.0 36,15.0 70,20.0" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="20.0" r="2.6" fill="#C0392B"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-bad">−0.1995</span>周口径 −0.7210 · 每多一单 −1.61 元</div>
+    </div>
+    <div class="kpi" style="--ac:#9C6500">
+      <div class="k-label">周新增首单（人）</div>
+      <div class="k-row">
+        <div class="k-val num">101</div>
+        <svg class="spark" width="72" height="22" viewBox="0 0 72 22" aria-hidden="true"><polyline points="2,10.8 36,2.0 70,20.0" fill="none" stroke="#C0392B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="20.0" r="2.6" fill="#C0392B"/></svg>
+      </div>
+      <div class="k-foot"><span class="badge b-bad">−32.7%</span>−49 人 · 激活完单率 81.45%（+1.66pp）</div>
+    </div>
+    <div class="kpi" style="--ac:#2E7D32">
+      <div class="k-label">月度拉新（12 月 · 人）</div>
+      <div class="k-row">
+        <div class="k-val num">364<small>/ 350</small></div>
+        <span class="badge b-good" style="margin-bottom:5px">104.0%</span>
+      </div>
+      <div class="kpi-prog" title="月度拉新 364 / 350 = 104.0%"><i style="width:100%"></i></div>
+      <div class="k-foot">已达标 · 时间进度 61.3% · 月累计仅首单 99（占 27.2%）</div>
+    </div>
+  </section>
+
+  <!-- ============ RIBBON ============ -->
+  <div class="ribbon">
+    <span class="tag">本周一句话</span>
+    <div><b>量价齐升、亏损扩大</b>：日均完单 6,322.29（+21.1%，周合计 44,256）、行程费 +27.3%，总成本 +20.0% 至 134,088.73 元，补贴率 16.86%（−1.03pp）被增速摊薄；但周收益 −31,907.44 元（−12,431.03）、单均毛利 −0.7395，每多一单仍亏 1.61 元。最大失血点是表外卡：卡净贡献 −3.61% ｜ −28,741.06 元（每卖 1 元卡成本 1.55 元）。</div>
+  </div>
+
+  <!-- ============ 无锡现状 · 一段话总结 ============ -->
+  <section class="brief" id="s00">
+    <div class="brief-head">
+      <span class="brief-title">无锡现状 · 一段话总结</span>
+      <span class="brief-tag">WK51 ｜ 截至 12-21 ｜ 周表主口径</span>
+    </div>
+    <p>无锡本周呈<b>「量价齐升、亏损扩大」</b>：日均完单 <b class="num">6,322.29</b> 单（+21.1%，周合计 44,256，达 12 月目标 97.1%），周行程费 <b class="num">795,464.42</b> 元（+27.3%），客单价 <b class="num">18.61</b> 元（+1.20）；发单量 <b class="num">152,810.14</b> 单/日（+37.6%）放量但成交率 <b class="num">4.10%</b>（−0.55pp）下滑，完单增长靠发单拉动、折损约 783 单/日；总成本 <b class="num">134,088.73</b> 元（+20.0%）增速低于行程费，补贴率 <b class="num">16.86%</b>（−1.03pp）被摊薄，但周收益 <b class="neg num">−31,907.44</b> 元（−12,431.03）、单均毛利 <b class="neg num">−0.7395</b> 元，每多一单仍亏 1.61 元。补贴结构上，<b>活动免佣是最大科目</b>（7.94% ｜ 63,144.84 元，+36.2%），墨竹 C 补 3.76% ｜ 29,911.09 元（−10.2%）是唯一减项，平台奖励 2.48% ｜ 19,755.02 元（+83.2%）、高德奖励 2.00% ｜ 15,930.78 元（+20.4%）、司推司 0.67% ｜ 5,347.00 元（−33.6%）；<b>表外免佣卡是最大失血点</b>，卡净贡献 <b class="neg num">−3.61%</b> ｜ <b class="neg num">−28,741.06</b> 元（每卖 1 元卡成本 1.55 元），且每日冲单 10.40% ｜ 82,744.09 元尚未入周表，若并入补贴率升至 27.26%。拉新与新司机同步收缩：审核 119（−33.9%）→ 激活 124（−34.0%）→ 首单 101（−32.7%），7 完 3 率 45.33%（−0.70pp），合规率 87.46%（−0.40pp），仅回流司机 161（+25.8%）逆势增长；月度拉新 364/350 已达标（104.0%），但月累计仅首单 99（27.2%）。WK52 需在 12-22 前定 X拉司续期、12-31 共 15 项同日到期前完成续档，并压降表外卡与平台奖励日峰值（≤3,000 元/日）。</p>
+  </section>
+
+  <!-- ============ 01 补贴率构成（饼图） ============ -->
+  <section class="block" id="s01">
+    <div class="block-head">
+      <div class="bh-num">01</div>
+      <div>
+        <h2>补贴率构成 · 饼图 —— 16.86% ｜ 134,088.73 元</h2>
+        <p>先看分母：发单量 152,810.14 × 成交率 4.10% → 完单 6,322.29（日均）→ 周行程费 795,464.42 元；再看构成：饼图整圆 = 总成本 134,088.73 元，切片 = 科目 ÷ 总成本；每行先百分比、再金额 ｜ 占周行程费 = 科目 ÷ 795,464.42 元（5 项之和 = 补贴率 16.86%）｜ 成本窗口 12.12–12.18 ｜ 环比 = WK51 vs WK50</p>
+      </div>
+    </div>
+
+    <!-- 量价底座：发单量 × 成交率 -->
+    <div class="panel supply">
+      <div class="pn-head">
+        <span>量价底座 · 发单量 × 成交率 → 完单 → 周行程费 <span class="tag">日均 · 三周趋势</span></span>
+        <span class="muted" style="font-weight:600;font-size:12px">补贴率 16.86% 的分母：周行程费 795,464.42 元 = 完单量 × 客单价</span>
+      </div>
+      <div class="sup-wrap">
+        <div class="sup-chart">
+          <div class="sup-lgd"><span><i style="background:#2F5597"></i>发单量（日均，单，左轴）</span><span><i class="ln"></i>成交率（右轴，%）</span></div>
+          <svg viewBox="0 0 600 226" role="img" aria-label="三周发单量与成交率：WK49 发单 102,435.71、成交率 4.54%；WK50 发单 111,085.29、成交率 4.65%；WK51 发单 152,810.14、成交率 4.10%">
+            <line x1="24" y1="178" x2="596" y2="178" stroke="#D3DAE6" stroke-width="1.2"/>
+            <rect x="82" y="98.61" width="96" height="79.39" rx="5" fill="#B9C9E2"/>
+            <rect x="267" y="91.91" width="96" height="86.09" rx="5" fill="#7E9BC9"/>
+            <rect x="452" y="59.57" width="96" height="118.43" rx="5" fill="#2F5597"/>
+            <text x="130" y="121" text-anchor="middle" font-size="13" font-weight="800" fill="#1F3864">10.24 万</text>
+            <text x="315" y="113" text-anchor="middle" font-size="13" font-weight="800" fill="#1F3864">11.11 万</text>
+            <text x="500" y="83" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">15.28 万</text>
+            <polyline points="130,84.13 315,68.00 500,148.67" fill="none" stroke="#C5963A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="130" cy="84.13" r="5" fill="#C5963A" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="315" cy="68.00" r="5" fill="#C5963A" stroke="#fff" stroke-width="1.8"/>
+            <circle cx="500" cy="148.67" r="5" fill="#C5963A" stroke="#fff" stroke-width="1.8"/>
+            <text x="130" y="72.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8A5A00">4.54%</text>
+            <text x="315" y="56.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8A5A00">4.65%</text>
+            <text x="500" y="137.5" text-anchor="middle" font-size="12.5" font-weight="800" fill="#8A5A00" style="paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round">4.10%</text>
+            <text x="130" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#4B5563">WK49</text>
+            <text x="315" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#4B5563">WK50</text>
+            <text x="500" y="197" text-anchor="middle" font-size="12" font-weight="700" fill="#1F3864">WK51</text>
+            <text x="130" y="213" text-anchor="middle" font-size="10.5" fill="#8A94A6">11.29–12.05</text>
+            <text x="315" y="213" text-anchor="middle" font-size="10.5" fill="#8A94A6">12.06–12.12</text>
+            <text x="500" y="213" text-anchor="middle" font-size="10.5" fill="#8A94A6">12.13–12.19</text>
+          </svg>
+        </div>
+        <div class="sup-side">
+          <div class="sup-stats">
+            <div class="chip"><div class="c-l">发单量（日均，单）</div><div class="c-v num">152,810.14<span class="badge b-good">+37.6%</span></div><div class="c-3w num">三周 102,435.71 → 111,085.29 → 152,810.14</div></div>
+            <div class="chip"><div class="c-l">成交率（完单 ÷ 发单 · 周表口径）</div><div class="c-v num">4.10%<span class="badge b-bad">−0.55pp</span></div><div class="c-3w num">三周 4.54% → 4.65% → 4.10%</div></div>
+            <div class="chip"><div class="c-l">完单量（日均，单）≈ 发单量 × 成交率</div><div class="c-v num">6,322.29<span class="badge b-good">+21.1%</span></div><div class="c-3w num">三周 4,694.57 → 5,221.00 → 6,322.29</div></div>
+          </div>
+          <div class="memo sup-ins"><b>量价拆解：</b>发单 +41,725 单/日（+37.6%）vs 完单 +1,101 单/日（+21.1%）→ 每 100 单新增发单仅成交 <b>2.6 单</b>，增量主要被成交率 −0.55pp 吃掉，折损约 <b>783 单/日</b>（≈5,484 单/周）；若成交率维持 WK50 的 4.65%，WK51 发单量对应日均完单约 <b>7,106 单</b>。</div>
+        </div>
+      </div>
+      <div class="foot-note">口径：发单量 / 成交率 / 完单量均为日均，WK49–WK51 取自周度表；成交率取周表 G10 = 4.10%，完单 ÷ 发单 = 6,322.29 ÷ 152,810.14 = 4.14%（差 0.04pp：周表分母剔除风控 / 取消类发单，以周表为准）｜ 折损测算：152,810.14 × 4.65% = 7,106 单/日，较实际 6,322.29 多 783 单/日。⚠ FLAG：发单 +37.6%、成交率 −0.55pp、一口价订单占比 −14.26pp（33.31% → 19.05%）、一口价司机占比 −13.96pp（48.48% → 34.52%）同步突变，疑似发单统计口径 / 范围变化，待数据组确认。</div>
+    </div>
+
+    <div class="g-2">
+      <div class="panel">
+        <div class="pn-head">
+          <span>补贴率 16.86% 的构成 <span class="tag">饼图 · 占总成本</span></span>
+          <span class="muted" style="font-weight:600;font-size:12px">总成本 134,088.73 元 ｜ 周行程费 795,464.42 元</span>
+        </div>
+        <div class="pie-wrap">
+          <div class="pie-box">
+            <svg viewBox="0 0 300 300" role="img" aria-label="补贴率构成饼图：活动免佣 47.09%、墨竹 22.31%、平台奖励 14.73%、高德奖励 11.88%、司推司 3.99%">
+              <path d="M150.00,30.00 A120 120 0 0 1 171.81,268.00 L162.36,216.87 A68 68 0 0 0 150.00,82.00 Z" fill="#C5963A" stroke="#fff" stroke-width="2" stroke-linejoin="round"><title>活动免佣 O14 ｜ 占总成本 47.09% ｜ 63,144.84 元</title></path>
+              <path d="M171.81,268.00 A120 120 0 0 1 37.36,191.37 L86.17,173.44 A68 68 0 0 0 162.36,216.87 Z" fill="#3F7D3A" stroke="#fff" stroke-width="2" stroke-linejoin="round"><title>墨竹（C 补）O8 ｜ 占总成本 22.31% ｜ 29,911.09 元</title></path>
+              <path d="M37.36,191.37 A120 120 0 0 1 49.22,84.87 L92.89,113.09 A68 68 0 0 0 86.17,173.44 Z" fill="#2F5597" stroke="#fff" stroke-width="2" stroke-linejoin="round"><title>平台奖励（B 补）O10 ｜ 占总成本 14.73% ｜ 19,755.02 元</title></path>
+              <path d="M49.22,84.87 A120 120 0 0 1 120.25,33.75 L133.14,84.12 A68 68 0 0 0 92.89,113.09 Z" fill="#6B5BD2" stroke="#fff" stroke-width="2" stroke-linejoin="round"><title>高德奖励（共补）O12 ｜ 占总成本 11.88% ｜ 15,930.78 元</title></path>
+              <path d="M120.25,33.75 A120 120 0 0 1 150.00,30.00 L150.00,82.00 A68 68 0 0 0 133.14,84.12 Z" fill="#1B8A8F" stroke="#fff" stroke-width="2" stroke-linejoin="round"><title>司推司（拉新）O17 ｜ 占总成本 3.99% ｜ 5,347.00 元</title></path>
+            </svg>
+            <div class="pie-center">
+              <div class="pc-lab">补贴率</div>
+              <div class="pc-val num">16.86%</div>
+              <div class="pc-sub num">总成本 134,088.73 元</div>
+            </div>
+          </div>
+          <div class="plist">
+            <div class="pl" style="--c:#C5963A"><i></i><b class="pp num">47.09%</b><span class="pn">活动免佣<em>O14</em><small>占周行程费 7.94% · 环比 +36.2%</small></span><span class="pa num">63,144.84<small> 元</small></span></div>
+            <div class="pl" style="--c:#3F7D3A"><i></i><b class="pp num">22.31%</b><span class="pn">墨竹（C 补）<em>O8</em><small>占周行程费 3.76% · 环比 −10.2%</small></span><span class="pa num">29,911.09<small> 元</small></span></div>
+            <div class="pl" style="--c:#2F5597"><i></i><b class="pp num">14.73%</b><span class="pn">平台奖励（B 补）<em>O10</em><small>占周行程费 2.48% · 环比 +83.2%</small></span><span class="pa num">19,755.02<small> 元</small></span></div>
+            <div class="pl" style="--c:#6B5BD2"><i></i><b class="pp num">11.88%</b><span class="pn">高德奖励（共补）<em>O12</em><small>占周行程费 2.00% · 环比 +20.4%</small></span><span class="pa num">15,930.78<small> 元</small></span></div>
+            <div class="pl" style="--c:#1B8A8F"><i></i><b class="pp num">3.99%</b><span class="pn">司推司（拉新）<em>O17</em><small>占周行程费 0.67% · 环比 −33.6%</small></span><span class="pa num">5,347.00<small> 元</small></span></div>
+            <div class="pl pl-rest"><i></i><b class="pp num">83.14%</b><span class="pn">未补贴（周行程费 − 总成本）<small>周行程费 795,464.42 元 = 总成本 16.86% + 未补贴 83.14%</small></span><span class="pa num">661,375.69<small> 元</small></span></div>
+          </div>
+        </div>
+        <div class="foot-note">饼图占比（占总成本）：活动免佣 47.09% → 墨竹 22.31% → 平台奖励 14.73% → 高德奖励 11.88% → 司推司 3.99%（合计 100%）｜ 占周行程费：7.94% + 3.76% + 2.48% + 2.00% + 0.67% = 16.86% = 补贴率（与源表 0.1686 一致；分项四舍五入尾差 0.01pp）。三周总成本 94,992.62 → 111,741.68 → 134,088.73；三周补贴率 WK49 16.41% → WK50 17.88% → WK51 <b>16.86%</b>（−1.03pp）。</div>
+      </div>
+
+      <div class="panel">
+        <div class="pn-head"><span>表外 · 免佣卡（O16 / O22） <span class="tag tag-red">不进总成本</span></span></div>
+        <div class="out-hero num">−3.61%<small>卡净贡献 ÷ 周行程费 ｜ 金额 −28,741.06 元（恶化 −12,064.04）</small></div>
+        <div class="ob-row"><span>含卡完全净成本 <b class="num">20.47%</b></span><div class="ob-track"><i style="width:100%"></i></div><b class="num">162,829.79 元</b></div>
+        <div class="ob-row"><span>售卡成本 <b class="num">10.15%</b></span><div class="ob-track"><i style="width:49.6%"></i></div><b class="num">80,765.63 元</b></div>
+        <div class="ob-row"><span>卡收入 <b class="num">6.54%</b></span><div class="ob-track"><i style="width:31.9%;background:#2E7D32"></i></div><b class="num">52,024.57 元</b></div>
+        <ul class="mini-list">
+          <li>卡净贡献 = 卡收入 − 售卡成本 = <b>−28,741.06 元</b>（−3.61% 占周行程费）；卡成本 ÷ 卡收入 <b>1.55</b>（上周 1.35）→ 每卖 1 元卡倒贴 0.55 元</li>
+          <li>环比：售卡成本 +24.6% ｜ 卡收入 +8.1% ｜ 卡净贡献恶化 −12,064.04 元</li>
+          <li>含卡完全净成本 <b>162,829.79 元</b>（20.47%）= 总成本 134,088.73 + 卡净亏 28,741.06</li>
+        </ul>
+        <div class="foot-note">条形长度按占周行程费比例（最长 = 含卡完全净成本 20.47%）｜ 百分比均为「占周行程费」｜ 表外卡活动见 02 · 活动免佣（表外子块）。</div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="ct">⚠ 每日冲单 · 口径对照</span>
+      <div>按 2026-12-21 纠偏，每日冲单属<b>高德共补（O12）</b>。日度表推导 WK51 = <b>10.40%</b>（占周行程费）｜ <b>82,744.09 元</b> = 日度「B补成本」102,499.12 − 平台奖励 19,755.02；但周表 O12 高德奖励 15,930.78 元与 O19 总成本 134,088.73 元均未含 → 若并入：高德奖励 <b>12.40%</b> ｜ <b>98,674.87 元</b>、总成本 <b>216,832.82 元</b>、补贴率 <b>27.26%</b>。本看板按周表主口径（不并入），待数据组确认归并。</div>
+    </div>
+  </section>
+
+  <!-- ============ 02 各补贴项 · 进行中活动与奖励金额 ============ -->
+  <section class="block" id="s02">
+    <div class="block-head">
+      <div class="bh-num">02</div>
+      <div>
+        <h2>各补贴项 · 进行中活动与奖励金额 —— 按占周行程费降序（先百分比、后金额）</h2>
+        <p>活动免佣 7.94% ｜ 63,144.84 元 → 墨竹 3.76% ｜ 29,911.09 元 → 平台奖励 2.48% ｜ 19,755.02 元 → 高德奖励 2.00% ｜ 15,930.78 元 → 司推司 0.67% ｜ 5,347.00 元 ｜ 状态截至 2026-12-21 · 仅列「进行中」｜ 跨科目组合（沉默召回 = 免佣 O14 + 日卡 O16）按科目拆行 ｜ 其余状态只在各项脚注</p>
+      </div>
+    </div>
+
+    <!-- ===== O14 活动免佣 ===== -->
+    <article class="item" id="itm-o14" style="--c:#C5963A">
+      <div class="item-head">
+        <div class="ih-pct"><b class="num">7.94<small>%</small></b><span>占周行程费</span></div>
+        <div class="ih-mid">
+          <div class="ih-name">活动免佣<span class="code">O14</span></div>
+          <div class="ih-sub">免佣成本项（表内）· 最大增量 ｜ 进行中 5 项 + 表外售卡 5 项（下方虚线框）</div>
+        </div>
+        <div class="ih-right">
+          <div class="ih-amt num">63,144.84<small> 元</small></div>
+          <div class="ih-sub2">占总成本 47.09% · 环比 <span class="badge b-bad">+36.2%</span> +16,769.22 · 占比 +0.52pp</div>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th style="width:17%">活动</th><th style="width:14%">适用人群</th><th style="width:17%">奖励 / 价格</th><th>规则要点</th><th style="width:11%">档期</th><th style="width:8%">状态</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">新司机 150 单免佣卡</td><td>新司机（首单后 1 日内领取）</td><td class="rw">每天前 6 单免抽佣<span class="sub">连续 25 天 · 150 单</span></td><td>领取后连续 25 天、每天前 6 单免抽佣；需在完成首单后 1 日内领取</td><td class="num dt">12-16 至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+            <tr><td class="nm">10 天 2 免 1</td><td>新司机 / 沉默 30 天司机</td><td class="rw">免 1 单<span class="sub">免最大的一单</span></td><td>10 天内 2 单免 1 单（免金额最大的一单）；沉默 30 天回归套餐同享</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+            <tr><td class="nm">沉默 15 天召回<span class="sub">免佣部分</span></td><td>沉默 15 天司机</td><td class="rw">回归 14 天前 5 单免佣<span class="sub">连续 5 天签到赠 10 天 2 免 1</span></td><td>回归 14 天前 5 单免佣（签到条件 8 单）；连续 5 天签到赠送 10 天 2 免 1 ｜ 配 29.9 元日卡（表外 O16）</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+            <tr><td class="nm">沉默 7 天召回<span class="sub">免佣部分</span></td><td>沉默 7 天司机</td><td class="rw">签到 1 天全免<span class="sub">连续 5 天签到赠 5 天前 10 单免佣</span></td><td>签到活动：1 天全免；连续 5 天签到赠送 5 天前 10 单免佣 ｜ 配 29.9 元日卡（表外 O16）</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+            <tr><td class="nm">沉默 3 天召回<span class="sub">免佣部分</span></td><td>沉默 3 天司机</td><td class="rw">0.99 元 3 天 2 免 1<span class="sub">实付最大的一单</span></td><td>0.99 元 3 天 2 免 1（实付最大的一单免佣）｜ 配 39.9 元日卡（表外 O16）</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="foot-note">待上线：元旦 48 小时免佣（12-31 00:00–01-01 24:00，全量司机 0–24 点单单免抽佣，免费领取）→ 免佣仍将放量 ｜ 12-31 共 15 项同日到期 ｜ WK52 拟将 10 天 2 免 1 改「完成 3 单解锁第 2 免」｜ 日度口径活动免佣 61,466.32 vs 周表 63,144.84，差 1,678.52（待核；WK50 同差 1,952.00）。</div>
+
+        <div class="outer-box">
+          <div class="ob-head">
+            <span class="ob-title"><span class="pct num">−3.61%</span>表外 · 免佣卡（O16 / O22） ｜ 卡净贡献 −28,741.06 元</span>
+            <span><span class="tag">不进总成本</span> <span class="tag">进行中 5 项</span></span>
+          </div>
+          <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th style="width:17%">活动</th><th style="width:17%">适用人群</th><th style="width:17%">价格 / 奖励</th><th>说明</th><th style="width:11%">档期</th><th style="width:8%">状态</th></tr></thead>
+            <tbody>
+              <tr><td class="nm">25.9 元 1 天体验卡</td><td>新司机 / 沉默 30 天司机</td><td class="rw">25.9 元</td><td>1 天体验卡（专享体验价）</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+              <tr><td class="nm">专享 198 元周卡</td><td>新司机 / 沉默 30 天司机（1 次体验）</td><td class="rw">198 元</td><td>周卡 7 天 · 喜行小助手小程序购买</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+              <tr><td class="nm">498 元双周卡</td><td>新司机 / 回归司机</td><td class="rw">498 元</td><td>双周卡 14 天 · 喜行小助手小程序购买</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+              <tr><td class="nm">980 元 30 天月卡</td><td>新司机 / 回归司机</td><td class="rw">980 元</td><td>30 天月卡 · 喜行小助手小程序购买</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+              <tr><td class="nm">沉默 / 低频日卡</td><td>沉默 15 / 7 天（29.9）· 沉默 3 天（39.9）· 低频 5–10 单（49.9）· 低频 0–5 单（42 / 108）</td><td class="rw">29.9 / 39.9 / 49.9 / 42 / 108 元</td><td>29.9 元日卡（15 / 7 天召回）· 39.9 元日卡（3 天召回）· 49.9 元日卡（5–10 单）· 42 元免佣日卡 / 108 元 3 天卡（0–5 单）</td><td class="num dt">至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="foot-note">待上线（表外）：0.15 元时段免佣卡 2 张 —— 12-22（二，冬至）、12-24（四）17:00–18:30 免佣，全量司机 ｜ 已到期（12-20，不续档，3 张）：减佣卡「晚高峰 20h」（4.99 元 / 3 人助力 1.99 元）· 惠山区 3.1 元时段卡 · 常规 0.99 元时段卡 → 12-21 起 0.15 元卡空窗，12-22 接档 ｜ 表外售卡：售卡成本 10.15% ｜ 80,765.63 元 · 卡收入 6.54% ｜ 52,024.57 元（详见 01 右侧）。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== O8 墨竹 ===== -->
+    <article class="item" id="itm-o8" style="--c:#3F7D3A">
+      <div class="item-head">
+        <div class="ih-pct"><b class="num">3.76<small>%</small></b><span>占周行程费</span></div>
+        <div class="ih-mid">
+          <div class="ih-name">墨竹（C 补）<span class="code">O8</span></div>
+          <div class="ih-sub">C 端补贴 · 对照项（按用户口径不属 B 端策略）｜ 无 B 端活动清单</div>
+        </div>
+        <div class="ih-right">
+          <div class="ih-amt num">29,911.09<small> 元</small></div>
+          <div class="ih-sub2">占总成本 22.31% · 环比 <span class="badge b-good">−10.2%</span> −3,384.13 · 占比 −1.57pp</div>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="memo"><b>唯一减项 · C 补对照</b>：墨竹 = C 端补贴（非 B 端策略动作），只列对照、不下活动明细 ｜ 本周 <b>−3,384.13 元（−10.2%）</b>，占周行程费 <b>3.76%</b>（−1.57pp），占总成本 22.31% ｜ 占补贴率 16.86% 中的 3.76pp。</div>
+      </div>
+    </article>
+
+    <!-- ===== O10 平台奖励（B 补） ===== -->
+    <article class="item" id="itm-o10" style="--c:#2F5597">
+      <div class="item-head">
+        <div class="ih-pct"><b class="num">2.48<small>%</small></b><span>占周行程费</span></div>
+        <div class="ih-mid">
+          <div class="ih-name">平台奖励（B 补）<span class="code">O10</span></div>
+          <div class="ih-sub">B 补 · 独资 · 冲单 + 保底 ｜ 进行中 3 项</div>
+        </div>
+        <div class="ih-right">
+          <div class="ih-amt num">19,755.02<small> 元</small></div>
+          <div class="ih-sub2">占总成本 14.73% · 环比 <span class="badge b-bad">+83.2%</span> +8,969.69 · 占比 +0.76pp</div>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th style="width:17%">活动</th><th style="width:15%">适用人群</th><th style="width:17%">奖励金额</th><th>规则要点</th><th style="width:11%">档期</th><th style="width:8%">状态</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">保底奖<span class="sub">特惠全天单公里流水保底</span></td><td>全量司机</td><td class="rw">1.60 元 / 1.80 元<span class="sub">上限 40 元/人</span></td><td>阶梯 1：完单 3 单且出车 ≥1h → 1.60 元；阶梯 2：完单 12 单且出车 ≥2h → 1.80 元</td><td class="num dt">至 12-27</td><td><span class="st st-on">进行中</span></td></tr>
+            <tr><td class="nm">周一至周四时段冲单</td><td>近 15 天日均 &lt;10 单（剔除任一天 &gt;28 单）</td><td class="rw">12 元 / 20 元<span class="sub">最高 20 元/日</span></td><td>周一至周四 9–17 点、19–24 点（13h）：完单 13 单 → 12 元；完单 20 单 → 20 元</td><td class="num dt">至 12-24</td><td><span class="st st-on">进行中</span></td></tr>
+            <tr><td class="nm">新司机周期冲单奖 600 元</td><td>新司机（新注册首单）</td><td class="rw">最高 600 元<span class="sub">10 + 110 + 175 + 305</span></td><td>任务一 完成首单 → 10 元；任务二 首单起 5 天内 50 单 → 110 元；任务三 10 天内 110 单 → 175 元；任务四 15 天内 175 单 → 305 元</td><td class="num dt">12-15 至 12-31</td><td><span class="st st-on">进行中</span></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="foot-note">非进行中：周五六日冲单（近 15 天日均 &lt;18 单，剔除任一天 &gt;20 单）暂停 → 12-25 至 12-27 恢复 ｜ 周一至周四日冲（25 单 15 元 / 35 单 40 元）12-17 到期 ｜ 10–20 单司机冲单 12-18 起关闭 ｜ 新司机冲单奖 1035 元 / 1065 元 ⚠ 待确认（差 10 元，未列）｜ 每日冲单（30 单 42 / 35 单 26，最高 68 元）已改列高德共补 O12 → 见下方 O12。</div>
+
+        <div class="sub-h">大盘背景 · 供给与运效（日均，WK51）<small>出车持平、完单司机 +12.2%、单产跃升（B 补扩面换来的承接）</small></div>
+        <div class="chips">
+          <div class="chip"><div class="c-l">出车司机数（日均）</div><div class="c-v num">593.86<span class="badge b-neu">+0.2%</span></div></div>
+          <div class="chip"><div class="c-l">完单司机数（日均）</div><div class="c-v num">480.14<span class="badge b-good">+12.2%</span></div></div>
+          <div class="chip"><div class="c-l">出车完单率</div><div class="c-v num">80.85%<span class="badge b-good">+8.65pp</span></div></div>
+          <div class="chip"><div class="c-l">单司比（单 / 人）</div><div class="c-v num">13.17<span class="badge b-good">+0.96</span></div></div>
+          <div class="chip"><div class="c-l">完单人均流水（元）</div><div class="c-v num">229.05<span class="badge b-good">+16.4%</span></div></div>
+          <div class="chip"><div class="c-l">IPH（元 / 小时）</div><div class="c-v num">32.49<span class="badge b-good">+20.7%</span></div></div>
+          <div class="chip"><div class="c-l">TPH（单 / 小时）</div><div class="c-v num">1.868<span class="badge b-good">+11.9%</span></div></div>
+          <div class="chip"><div class="c-l">完单人均出车时长（h）</div><div class="c-v num">7.05<span class="badge b-neu">−0.26h</span></div></div>
+        </div>
+        <div class="foot-note">发单日均 152,810.14（+37.6%）· 成交率 4.10%（−0.55pp）· 一口价订单占比 19.05%（−14.26pp）· 一口价司机占比 34.52%（−13.96pp）→ 订单结构突变待核（见 FLAG）；出车−完单差 113.71 人（WK50 164.71）→ 上周「出车不干活」的尾部本周转为完单。</div>
+        <div class="foot-note">日度平台奖励（B 补）推导 12-12 → 12-18：3,625.32 → 3,860.81 → 1,621.00 → 2,450.13 → <b>5,536.16</b> → 1,670.67 → 990.93；峰值 12-16（≈ WK50 日均 1,540.76 的 3.6 倍），周内 3 天 &gt;3,600；7 天合计 19,755.02 = 周表 O10 ✓ → WK52 建议设日上限 ≤3,000 元/日。</div>
+      </div>
+    </article>
+
+    <!-- ===== O12 高德奖励（共补） ===== -->
+    <article class="item" id="itm-o12" style="--c:#6B5BD2">
+      <div class="item-head">
+        <div class="ih-pct"><b class="num">2.00<small>%</small></b><span>占周行程费</span></div>
+        <div class="ih-mid">
+          <div class="ih-name">高德奖励（共补）<span class="code">O12</span></div>
+          <div class="ih-sub">共补 · 每日冲单 ★ + 高德共免 ｜ 进行中 2 项 ｜ 另有日度推导「每日冲单」10.40% ｜ 82,744.09 元未进周表</div>
+        </div>
+        <div class="ih-right">
+          <div class="ih-amt num">15,930.78<small> 元</small></div>
+          <div class="ih-sub2">占总成本 11.88% · 环比 <span class="badge b-bad">+20.4%</span> +2,704.27 · 占比 −0.11pp</div>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="g-2">
+          <div>
+            <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th style="width:18%">活动</th><th style="width:13%">适用人群</th><th style="width:19%">奖励金额</th><th>规则要点</th><th style="width:9%">档期</th><th style="width:11%">状态</th></tr></thead>
+              <tbody>
+                <tr><td class="nm">每日冲单 ★<span class="sub">高德共补</span></td><td>全量司机</td><td class="rw">30 单 → 42 元<br>35 单 → 26 元<span class="sub">可叠加 · 最高 68 元/日</span></td><td>阶梯 1：完单 30 单 → 42 元；阶梯 2：完单 35 单 → 26 元（可叠加）。周表未含 → 日度推导 <b>10.40%</b> ｜ <b>82,744.09 元</b>（见右图）</td><td class="num dt">长期</td><td><span class="st st-on">进行中</span></td></tr>
+                <tr><td class="nm">高德共补<span class="sub">周五六日共免 16h 等</span></td><td>全量司机</td><td class="rw">按周表 O12 列示<span class="sub">2.00% ｜ 15,930.78 元</span></td><td>高德侧共补，与免佣卡 / 时段免佣叠加；周表 O12 列示 15,930.78 元（除每日冲单外部分），环比 +20.4%（+2,704.27）</td><td class="num dt">长期</td><td><span class="st st-on">进行中</span></td></tr>
+              </tbody>
+            </table>
+            </div>
+            <div class="scenario"><b>并入情景（待数据组确认）</b>：若每日冲单 <b>10.40%</b> ｜ <b>82,744.09 元</b>并入 O12 → 高德奖励 <b>12.40%</b> ｜ <b>98,674.87 元</b> · 总成本 <b>216,832.82 元</b> · 补贴率 <b>27.26%</b> ｜ 共补将成最大成本科目（占并入后总成本 45.5%）。周表 O12 15,930.78 元未含每日冲单 → 本看板主口径不并入。</div>
+          </div>
+          <div class="panel" style="border:none;box-shadow:none;padding:0">
+            <div class="pn-head" style="margin-bottom:6px"><span>日度推导 · 每日冲单（高德共补）</span><span class="muted" style="font-size:12px;font-weight:600">12-12 → 12-18 · 元</span></div>
+            <div class="chart" style="--c:#6B5BD2">
+              <div class="col"><span class="v">11,554</span><span class="bar" style="height:89px"></span></div>
+              <div class="col"><span class="v">11,841</span><span class="bar" style="height:91px"></span></div>
+              <div class="col"><span class="v">10,254</span><span class="bar" style="height:79px"></span></div>
+              <div class="col"><span class="v">10,707</span><span class="bar" style="height:83px"></span></div>
+              <div class="col"><span class="v">12,697</span><span class="bar" style="height:98px"></span></div>
+              <div class="col"><span class="v">11,438</span><span class="bar" style="height:88px"></span></div>
+              <div class="col peak"><span class="v">14,253</span><span class="bar" style="height:110px"></span></div>
+            </div>
+            <div class="xlab"><span>12-12</span><span>12-13</span><span>12-14</span><span>12-15</span><span>12-16</span><span>12-17</span><span>12-18</span></div>
+            <div class="foot-note">7 天合计 <b>82,744.09</b> = 日度「B补成本」102,499.12 − 平台奖励 19,755.02（推导）；峰值 12-18 14,253.18；为表内活动免佣 63,144.84 的 1.31 倍。周表 O12 未含（见 01 口径对照）。</div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ===== O17 司推司（拉新） ===== -->
+    <article class="item" id="itm-o17" style="--c:#1B8A8F">
+      <div class="item-head">
+        <div class="ih-pct"><b class="num">0.67<small>%</small></b><span>占周行程费</span></div>
+        <div class="ih-mid">
+          <div class="ih-name">司推司（拉新）<span class="code">O17</span></div>
+          <div class="ih-sub">拉新 · 司机邀请司机 ｜ 进行中 3 项</div>
+        </div>
+        <div class="ih-right">
+          <div class="ih-amt num">5,347.00<small> 元</small></div>
+          <div class="ih-sub2">占总成本 3.99% · 环比 <span class="badge b-neu">−33.6%</span> −2,712.00 · 占比 −0.62pp</div>
+        </div>
+      </div>
+      <div class="item-body">
+        <div class="g-2">
+          <div>
+            <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th style="width:20%">活动</th><th style="width:14%">适用人群</th><th style="width:19%">奖励金额</th><th>规则要点</th><th style="width:9%">档期</th><th style="width:11%">状态</th></tr></thead>
+              <tbody>
+                <tr><td class="nm">X拉司<span class="sub">司机邀请司机</span></td><td>老司机（邀请人）</td><td class="rw">89 元/人</td><td>邀请新司机完成首单 → 89 元/人</td><td class="num dt">至 12-23</td><td><span class="st st-on">进行中</span></td></tr>
+                <tr><td class="nm">平台司邀司 / 高德新司机邀请</td><td>老司机（邀请人）</td><td class="rw">65 元起 · 最高 208 元<span class="sub">高德新司机邀请 89 元</span></td><td>司邀司：推荐新司机完成首单 65 元，最高 208 元；高德新司机邀请：推荐新司机完成首单 89 元</td><td class="num dt">长期</td><td><span class="st st-on">进行中</span></td></tr>
+                <tr><td class="nm">渠道分销<span class="sub">20 家</span></td><td>加盟 18 · 自营 1 · 公海 1</td><td class="rw">周拉新 101 · 月度 364</td><td>渠道拉新结算；加盟 18 家、自营 1 家、公海 1 家</td><td class="num dt">长期</td><td><span class="st st-on">进行中</span></td></tr>
+              </tbody>
+            </table>
+            </div>
+            <div class="foot-note">X拉司 12-23 到期 → 12-22 前定续期 / 替代（12-23 后司推司仅剩司邀司 / 高德新司机邀请）｜ 单均拉新 52.9 元/首单（5,347.00 ÷ 101，不含配额摊薄）｜ 拉新漏斗与质量读数见 03。</div>
+          </div>
+          <div>
+            <div class="pn-sub" style="margin-top:0;border-top:none;padding-top:0">渠道结构（周拉新 101 · 人）</div>
+            <div class="splitbar">
+              <span style="width:71.3%;background:#2F5597">加盟 72 · 71.3%</span>
+              <span style="width:23.8%;background:#6B5BD2">公海 24 · 23.8%</span>
+              <span style="width:5.0%;background:#C5963A" title="自营 5 · 5.0%"></span>
+            </div>
+            <div class="foot-note">加盟（18 家）72 · 71.3% ｜ 公海（S 级）24 · 23.8% ｜ 自营（1 家）5 · 5.0% ｜ 未匹配 0 ｜ TOP5 85 人（84.2%）：福蒂娜 33 · 公海 24 · 无锡小橘 10 · 无锡海啸 9 · 南京趣买车 9。</div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 03 质量读数（拉新漏斗 · 新司机） ============ -->
+  <section class="block" id="s03">
+    <div class="block-head">
+      <div class="bh-num">03</div>
+      <div>
+        <h2>质量读数 · 拉新漏斗与新司机 —— 入口三段同步收缩（审核 −33.9% → 激活 −34.0% → 首单 −32.7%），7完3率 45.33%</h2>
+        <p>拉新 = 新增首单 101（−32.7%）· 月度 364 / 350 达 104.0% · 单均拉新 52.9 元/首单 ｜ 新司机活动（进行中 7 项）已按成本科目列于 02：O14 ×2 · O10 ×1 · O16 ×4 ｜ 合规率 87.46%（−0.40pp）</p>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="chip"><div class="c-l">新增审核</div><div class="c-v num">119<span class="badge b-bad">−33.9%</span></div></div>
+      <div class="chip"><div class="c-l">新增激活</div><div class="c-v num">124<span class="badge b-bad">−34.0%</span></div></div>
+      <div class="chip"><div class="c-l">新增首单</div><div class="c-v num">101<span class="badge b-bad">−32.7%</span></div></div>
+      <div class="chip"><div class="c-l">激活完单率</div><div class="c-v num">81.45%<span class="badge b-good">+1.66pp</span></div></div>
+      <div class="chip"><div class="c-l">新司机 7完3 率</div><div class="c-v num">45.33%<span class="badge b-bad">−0.70pp</span></div></div>
+      <div class="chip"><div class="c-l">新司机 15完10 率</div><div class="c-v num">21.82%<span class="badge b-bad">−0.82pp</span></div></div>
+      <div class="chip"><div class="c-l">月累计仅首单</div><div class="c-v num">99<span class="badge b-bad">+44 人</span></div></div>
+      <div class="chip"><div class="c-l">回流司机</div><div class="c-v num">161<span class="badge b-good">+25.8%</span></div></div>
+    </div>
+    <div class="g-2 mt12">
+      <div class="panel">
+        <div class="pn-head"><span>拉新漏斗（WK51 · 周）</span><span class="muted" style="font-size:12px;font-weight:600">人</span></div>
+        <div class="funnel">
+          <div class="f-row"><div class="f-lab">新增审核</div><div class="f-track"><div class="f-bar" style="width:96.0%;background:#A9BCDD"></div></div><div class="f-val"><b>119</b>−33.9%</div></div>
+          <div class="f-row"><div class="f-lab">新增激活</div><div class="f-track"><div class="f-bar" style="width:100%;background:#7E9BC9"></div></div><div class="f-val"><b>124</b>−34.0%</div></div>
+          <div class="f-row"><div class="f-lab">新增首单</div><div class="f-track"><div class="f-bar" style="width:81.5%;background:#2F5597"></div></div><div class="f-val"><b>101</b>−32.7%</div></div>
+          <div class="f-row"><div class="f-lab">7 天完 3 天</div><div class="f-track"><div class="f-bar" style="width:54.8%;background:#1B8A8F"></div></div><div class="f-val"><b>68</b>7完3率 45.33%</div></div>
+          <div class="f-row"><div class="f-lab">15 天完 10 天</div><div class="f-track"><div class="f-bar" style="width:19.4%;background:#C5963A"></div></div><div class="f-val"><b>24</b>15完10率 21.82%</div></div>
+        </div>
+        <div class="foot-note">7完3 = 首单后 T+7 内完 3 天（68 / 150 = 45.33%，分母为 WK50 首单 cohort）；15完10 = 24 / 110 = 21.82%；与本周首单 101 非同批，仅作质量读数。月累计仅首单 99 人（+44，占月度拉新 27.2%）→ 首单后第 2、3 单是最大漏损点。</div>
+      </div>
+      <div class="panel">
+        <div class="pn-head"><span>新司机活动去向（按成本科目 · 进行中 7 项）</span><span class="muted" style="font-size:12px;font-weight:600">明细见 02</span></div>
+        <table class="tbl">
+          <thead><tr><th style="width:24%">成本科目</th><th style="width:36%">活动</th><th>奖励 / 价格</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">活动免佣 O14<span class="sub">2 项</span></td><td>新司机 150 单免佣卡 · 10 天 2 免 1</td><td>每天前 6 单免抽佣（25 天 · 150 单）｜ 10 天内免最大 1 单</td></tr>
+            <tr><td class="nm">平台奖励 O10<span class="sub">1 项</span></td><td>新司机周期冲单奖 600 元</td><td>10 / 110 / 175 / 305 元 → 最高 600 元</td></tr>
+            <tr><td class="nm">表外售卡 O16<span class="sub">4 项</span></td><td>25.9 / 198 / 498 / 980 元卡</td><td>1 天体验卡 / 7 天周卡 / 14 天双周卡 / 30 天月卡</td></tr>
+          </tbody>
+        </table>
+        <div class="foot-note">合规率 87.46%（−0.40pp，三周连降 89.07% → 87.86% → 87.46%）｜ ⚠ 新司机冲单奖 1035 元 vs 1065 元差 10 元待确认，未列 ｜ WK52 拟将 10 天 2 免 1 改「完成 3 单解锁第 2 免」｜ 回流司机 161（+25.8%）· 回流比例 30.38%（+1.42pp），三周连升 81 → 128 → 161；30 天流失率 17.09%（−3.67pp 新低）；15 天流失率 22.64%（+1.21pp）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="foot">
+    <h3>口径 · 数据源 · 数据 Flag · WK52 红线</h3>
+    <div class="foot-grid">
+      <div>
+        <h4>口径</h4>
+        <ul>
+          <li>订单 / 运力块：日均；成本 / 收益块：周合计（成本窗口早 1 天：12.12–12.18 vs 12.13–12.19）。</li>
+          <li>日均完单 6,322.29 = 周完单 44,256 ÷ 7；周行程费 795,464.42 = 113,637.77 × 7。</li>
+          <li>饼图：整圆 = 总成本 134,088.73；饼图占比 = 科目 ÷ 总成本（合计 100%）；占周行程费 = 科目 ÷ 795,464.42（5 项之和 = 补贴率 16.86%）；单均 = 周合计 ÷ 周完单。</li>
+          <li>单均毛利（表内）−0.7395 分母为源表 43,148；周口径 −0.7210。</li>
+          <li>纠偏（2026-12-21）：每日冲单（30单42 / 35单26，最高 68 元）→ 高德共补 O12。</li>
+          <li>活动：状态截至 12-21，仅列「进行中」；跨科目组合按科目拆行；待上线 / 已到期 / 暂停 / 已关闭 / 待确认 只在脚注。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>数据来源</h4>
+        <ul>
+          <li>城市运营周报-喜行无锡市（12-19 期）→ 周度数据 E/F/G（订单）、M/N/O（成本）、日度数据、MTD。</li>
+          <li>运力周报-喜行无锡市（12-19 期）→ 周报 G/H/I。</li>
+          <li>渠道周报 v1.3 -江苏（12-19 期）→ 渠道周报。</li>
+          <li>活动清单：《无锡市周更活动清单.docx》（12-18 版）+ 图 2「无锡补充」。</li>
+          <li>配套：无锡市B端策略运营工作簿_WK51_20261221.xlsx ｜ 喜行约车无锡市WK51城市运营周报.md</li>
+        </ul>
+      </div>
+      <div>
+        <h4>数据 FLAG（待确认）</h4>
+        <ul>
+          <li>每日冲单 82,744.09 未进周表 O12 / O19（若并入：总成本 216,832.82、补贴率 27.26%）。</li>
+          <li>日度活动免佣 61,466.32 vs 周表 63,144.84（差 1,678.52；WK50 同差 1,952.00）。</li>
+          <li>订单结构突变：发单日均 152,810.14（+37.6%）、成交率 4.10%（−0.55pp）、一口价订单占比 19.05%（−14.26pp）、一口价司机占比 34.52%（−13.96pp）、抽佣占比 21.07%（−2.71pp）→ 待核。</li>
+          <li>收益黑盒：粗算余额 4,794.79 vs 表内周收益 −31,907.44 → 差 36,702.22。</li>
+          <li>有效渠道 = 0 与明细 20 家矛盾；无锡小橘月度 78 人异常；福蒂娜 33 人待抽检。</li>
+          <li>WK50 回溯修订：总成本 111,741.68、周收益 −19,476.40、合规率 87.86%。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>WK52 红线</h4>
+        <ul>
+          <li>总成本 ≤ 13.4 万元（日均 ≤ 19,143 元）· 补贴率 ≤ 17.0%。</li>
+          <li>卡收入 ≥ 5.5 万 · 卡成本 ≤ 7.2 万 · 卡净贡献 ≥ −2.0 万（成本 ÷ 收入 ≤ 1.35）。</li>
+          <li>7完3率 ≥ 50% · 合规率 ≥ 88% · 单均毛利 ≥ −0.55 元 · 周收益 ≥ −2.4 万。</li>
+          <li>平台奖励设日上限 ≤ 3,000 元/日；12-22 前定 X拉司续期 / 替代。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>喜行约车 · 无锡市 B 端策略运营 · WK51 数据看板（汇报版）· 编制 2026-12-21</span>
+      <span>来源文件：城市运营周报-喜行无锡市(1).xlsx ｜ 运力周报-喜行无锡市(1).xlsx ｜ 渠道周报v1.3 -江苏(4).xlsx</span>
+    </div>
+  </footer>
+
+</main>
+<button class="print-btn" onclick="window.print()">打印 / 导出 PDF</button>
+
+<script>
+(function(){
+  var USERS = {"admin": "89d11ab098bbab976b559e6dacfddc949dc2711aa4f944692b87eb4b655e492d", "user1": "e47fadbaba0a0962e22b1f217458a4416626917c9710669796328545fb8d3081", "user2": "feaa008cc86f2309dc9d8da2967618af5c49761ce951c773acf776ba1d638804"};
+  function sha256(msg){
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg)).then(function(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+    });
+  }
+  window.pwCheck = function(){
+    var u = document.getElementById('username-input').value.trim();
+    var p = document.getElementById('pw-input').value;
+    var err = document.getElementById('pw-err');
+    if(!u || !p){ err.style.display='block'; err.textContent='请输入用户名和密码'; return; }
+    sha256(u + ':' + p).then(function(h){
+      if(USERS[u] && USERS[u] === h){
+        document.getElementById('pw-overlay').classList.add('hidden');
+        try{ sessionStorage.setItem('pw_ok','1'); sessionStorage.setItem('username', u); }catch(e){}
+      } else {
+        document.getElementById('pw-input').classList.add('error');
+        err.style.display='block';
+        err.textContent='用户名或密码错误，请重新输入';
+        setTimeout(function(){ document.getElementById('pw-input').classList.remove('error'); }, 500);
+      }
+    });
+  };
+  try{ if(sessionStorage.getItem('pw_ok') === '1'){ document.getElementById('pw-overlay').classList.add('hidden'); } }catch(e){}
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && !document.getElementById('pw-overlay').classList.contains('hidden')){ window.pwCheck(); }
+  });
+})();
+</script>
+</body>
+</html>
